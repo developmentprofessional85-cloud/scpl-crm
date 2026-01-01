@@ -3,7 +3,7 @@ import { GoogleGenAI } from "@google/genai";
 
 export async function suggestScopeOfWork(serviceType: string, clientName: string) {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: `Generate a professional 'Scope of Work' for a service quotation for ${clientName}. The service category is ${serviceType}. Keep it detailed, bulleted, and professional.`,
@@ -17,7 +17,7 @@ export async function suggestScopeOfWork(serviceType: string, clientName: string
 
 export async function suggestTermsAndConditions(quoteType: string) {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: `Generate a concise set of professional 'Terms and Conditions' for a ${quoteType} business quotation. Focus on payment terms, validity, and standard liability.`,
@@ -31,7 +31,7 @@ export async function suggestTermsAndConditions(quoteType: string) {
 
 export async function suggestClientResponsibilities(serviceType: string) {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: `List 5 standard client responsibilities for a professional service project involving ${serviceType}.`,
@@ -45,7 +45,7 @@ export async function suggestClientResponsibilities(serviceType: string) {
 
 export async function generateMeetingMinutes(notes: string, clientName: string, repName: string, base64Image?: string) {
   try {
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT' });
     
     const textPart = {
       text: `
